@@ -1,0 +1,64 @@
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Admin Panel</a>
+    
+    <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasSidebar" aria-controls="offcanvasSidebar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="d-none d-lg-flex ms-auto">
+      <button class="btn btn-outline-light" (click)="logout()">Logout</button>
+    </div>
+  </div>
+</nav>
+
+<!-- Sidebar for mobile (offcanvas) -->
+<div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasSidebar" aria-labelledby="offcanvasSidebarLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="offcanvasSidebarLabel">Navigation</h5>
+    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body p-0">
+    <ul class="nav flex-column">
+      <a class="nav-link px-3 py-2" routerLink="products" routerLinkActive="active">
+  <i class="bi bi-box-seam me-2"></i> Products
+</a>
+
+<a class="nav-link px-3 py-2" routerLink="orders" routerLinkActive="active">
+  <i class="bi bi-receipt me-2"></i> Orders
+</a>
+
+
+    </ul>
+    <hr class="my-1">
+    <div class="p-3">
+      <button class="btn btn-outline-primary w-100" (click)="logout()">Logout</button>
+    </div>
+  </div>
+</div>
+
+<!-- Main Layout -->
+<div class="container-fluid">
+  <div class="row">
+    <!-- Static Sidebar for Desktop -->
+    <nav class="col-lg-2 d-none d-lg-block bg-light sidebar py-3 fixed-sidebar">
+      <ul class="nav flex-column">
+        <a class="nav-link px-3 py-2" routerLink="products" routerLinkActive="active">
+  <i class="bi bi-box-seam me-2"></i> Products
+</a>
+
+<a class="nav-link px-3 py-2" routerLink="orders" routerLinkActive="active">
+  <i class="bi bi-receipt me-2"></i> Orders
+</a>
+
+
+      </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="col-12 col-lg-10 px-4 py-4">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

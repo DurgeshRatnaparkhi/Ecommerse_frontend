@@ -1,0 +1,56 @@
+<!-- src/app/Customer/profile-info/profile-info.component.html -->
+<div class="profile-info-card">
+  <h2>👤 Profile Information</h2>
+
+  <div class="info-row">
+    <label>Name:</label>
+    <span *ngIf="!editing">{{ user.fullName }}</span>
+    <input *ngIf="editing" type="text" [(ngModel)]="user.fullName" class="form-control" />
+  </div>
+
+  <div class="info-row">
+    <label>Email:</label>
+    <span>{{ user.email }}</span>
+  </div>
+
+  <div class="info-row">
+  <label>Phone:</label>
+  <span *ngIf="!editing">{{ user.phone }}</span>
+  <input 
+    *ngIf="editing"
+    type="tel"
+    [(ngModel)]="user.phone"
+    class="form-control"
+    maxlength="10"
+    pattern="\d*"
+    placeholder="Enter 10-digit phone"
+  />
+</div>
+
+
+  <div class="info-row">
+    <label>Gender:</label>
+    <span *ngIf="!editing">{{ user.gender }}</span>
+    <select *ngIf="editing" [(ngModel)]="user.gender" class="form-select">
+      <option value="">-- Select --</option>
+      <option value="MALE">Male</option>
+      <option value="FEMALE">Female</option>
+      <option value="OTHER">Other</option>
+    </select>
+  </div>
+
+  <div class="info-row">
+    <label>Date of Birth:</label>
+    <span *ngIf="!editing">{{ user.dateOfBirth }}</span>
+    <input *ngIf="editing" type="date" [(ngModel)]="user.dateOfBirth" class="form-control" />
+  </div>
+  
+  <div class="actions">
+    <button *ngIf="!editing" (click)="enableEdit()" class="btn btn-primary">Edit</button>
+    <div *ngIf="editing" class="button-group">
+      <button (click)="saveProfile()" class="btn btn-success">Save</button>
+      <button (click)="cancelEdit()" class="btn btn-secondary">Cancel</button>
+    </div>
+  </div>
+</div>
+

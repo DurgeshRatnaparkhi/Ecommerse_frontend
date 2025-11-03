@@ -1,0 +1,88 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+  <div class="container">
+    <!-- Brand -->
+    <a class="navbar-brand d-flex align-items-center me-3" routerLink="/">
+      <i class="fas fa-bolt text-primary me-2"></i>
+      <span class="fw-bold text-primary">Ecommerce</span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <!-- Left links -->
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" routerLink="/">Home</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/shop">Shop</a></li>
+        <li class="nav-item"><a class="nav-link" [routerLink]="['/categories']" fragment="categories">Categories</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+      </ul>
+
+      <!-- Right area -->
+      <div class="d-flex align-items-center ms-auto gap-2">
+
+        <!-- Optional inline search for larger screens -->
+        <form class="d-none d-lg-flex me-2" (submit)="$event.preventDefault()">
+          <div class="input-group input-group-sm">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Search..."
+              [(ngModel)]="searchQuery"
+              name="headerSearch"
+              aria-label="Search products"
+            />
+            <button class="btn btn-outline-secondary" type="button" (click)="onHeaderSearch()">
+              <i class="fas fa-search"></i>
+            </button>
+          </div>
+        </form>
+
+        <!-- Wishlist -->
+        <a
+          routerLink="/customer/dashboard/wishlist"
+          class="nav-icon-link position-relative"
+          title="Wishlist"
+          aria-label="Wishlist"
+        >
+          <i class="far fa-heart fa-lg"></i>
+          <span *ngIf="wishlistCountDisplay" class="badge nav-badge bg-danger">
+            {{ wishlistCountDisplay }}
+          </span>
+        </a>
+
+        <!-- Cart -->
+        <button
+          class="btn btn-link nav-icon-link position-relative"
+          (click)="openCartSidebar()"
+          title="Open cart"
+          aria-label="Open cart"
+        >
+          <i class="fas fa-shopping-cart fa-lg"></i>
+          <span *ngIf="cartCountDisplay" class="badge nav-badge bg-primary">
+            {{ cartCountDisplay }}
+          </span>
+        </button>
+
+        <!-- User area -->
+        <ng-container *ngIf="isLoggedIn; else loginBtn">
+          <div class="dropdown">
+            <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Hi, {{ username }}
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" (click)="goToProfile()">User Profile</a></li>
+              <li><hr class="dropdown-divider"/></li>
+              <li><button class="dropdown-item text-danger" (click)="logout()">Logout</button></li>
+            </ul>
+          </div>
+        </ng-container>
+
+        <ng-template #loginBtn>
+          <button routerLink="/login" class="btn btn-outline-primary btn-sm">Login</button>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+</nav>

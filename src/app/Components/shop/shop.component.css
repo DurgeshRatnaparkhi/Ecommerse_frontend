@@ -1,0 +1,182 @@
+.shop-container {
+  display: flex;
+  gap: 2rem;
+}
+
+/* Filters */
+.filters {
+  width: 250px;
+  border: 1px solid #ddd;
+  padding: 1rem;
+  border-radius: 6px;
+}
+
+.filter-section {
+  margin-bottom: 1.5rem;
+}
+
+.filter-title {
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  user-select: none;
+}
+
+.filter-content select,
+.filter-content input {
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.3rem;
+  box-sizing: border-box;
+}
+
+.price-inputs input {
+  width: 48%;
+  display: inline-block;
+}
+
+.price-inputs input:first-child {
+  margin-right: 4%;
+}
+
+.clear-btn {
+  width: 100%;
+}
+
+/* Products */
+.products {
+  flex: 1;
+}
+
+.search-bar {
+  display: flex;
+  margin-bottom: 1rem;
+}
+
+.search-bar input {
+  flex-grow: 1;
+  padding: 0.5rem;
+  font-size: 1rem;
+}
+
+.search-bar button {
+  margin-left: 0.5rem;
+  padding: 0.5rem 1rem;
+}
+
+/* Product Grid */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(180px,1fr));
+  gap: 1rem;
+}
+
+.product-card {
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 0.5rem;
+  cursor: pointer;
+  transition: box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+  box-shadow: 0 0 8px rgba(0,0,0,0.15);
+}
+
+.product-card img {
+  max-width: 100%;
+  border-radius: 6px;
+}
+
+.product-card h5 {
+  margin: 0.5rem 0 0.25rem;
+  font-size: 1rem;
+}
+
+.product-card p {
+  color: #555;
+  font-weight: bold;
+  margin: 0;
+}
+
+/* Pagination */
+.pagination {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.page-btn,
+.pagination button {
+  padding: 0.3rem 0.8rem;
+  cursor: pointer;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.page-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.pagination button.active {
+  background-color: #007bff;
+  color: #fff;
+  border-color: #007bff;
+}
+
+/* Updated sidebar filters */
+aside {
+  position: relative;
+  z-index: 1;
+}
+
+.sticky-top {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+/* Headings and titles */
+h5, strong {
+  color: #4a4a4a;
+}
+
+/* Cards */
+.card-hover-zoom {
+  transition: transform 0.2s ease;
+}
+.card-hover-zoom:hover {
+  transform: scale(1.02);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* Product detail text */
+.card-text {
+  font-size: 0.95rem;
+}
+
+.card-title {
+  font-size: 1.1rem;
+  color: #333;
+}
+
+/* Button hover effect */
+.btn-primary:hover {
+  background-color: #0056b3;
+}
+
+/* Pagination Buttons */
+.page-link {
+  font-weight: 500;
+}
+
+section > div[ng-reflect-ng-if] {
+  transition: max-height 0.4s ease;
+  overflow: hidden;
+}

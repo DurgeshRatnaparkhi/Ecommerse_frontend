@@ -1,0 +1,29 @@
+<div class="container">
+  <h2>Verify OTP</h2>
+
+  <p *ngIf="timeLeft > 0" class="timer-text">⏳ OTP valid for: {{ formattedTime }}</p>
+  <p *ngIf="timeLeft === 0" class="timer-expired">❌ OTP has expired. Please request a new one.</p>
+
+  <form [formGroup]="otpForm" (ngSubmit)="onSubmit()">
+    <label for="otp">Enter OTP:</label>
+    <input
+      type="text"
+      id="otp"
+      formControlName="otp"
+      placeholder="Enter the OTP"
+      [disabled]="timeLeft === 0 || loading || resendLoading"
+      required
+    />
+
+    <button type="submit" [disabled]="otpForm.invalid || loading || timeLeft === 0">
+      {{ loading ? 'Verifying...' : 'Verify' }}
+    </button>
+  </form>
+
+  <!-- Resend area (shows ONLY after timer hits 0) -->
+  <div *ngIf="timeLeft === 0" class="resend-wrap">
+    <button type="button" (click)="resendOtp()" [disabled]="resendLoading">
+      {{ resendLoading ? 'Sending...' : 'Resend OTP' }}
+    </button>
+  </div>
+</div>

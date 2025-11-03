@@ -1,0 +1,8 @@
+<div class="categories-container">
+  <h3>Shop by Category</h3>
+  <div class="category-buttons">
+    <button *ngFor="let category of categories" (click)="goToCategory(category)">
+      {{ category }}
+    </button>
+  </div>
+</div>

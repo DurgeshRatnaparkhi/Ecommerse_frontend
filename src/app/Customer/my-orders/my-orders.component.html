@@ -1,0 +1,73 @@
+<div class="orders-container container py-4">
+  <h2 class="mb-4"><i class="fas fa-shopping-bag me-2"></i>My Orders</h2>
+
+  <!-- Loading spinner -->
+  <div *ngIf="loading" class="text-center py-4">
+    <div class="spinner-border text-primary" role="status"></div>
+  </div>
+
+  <!-- No orders -->
+  <div *ngIf="!loading && paginatedOrders.length === 0" class="alert alert-info text-center">
+    <i class="fas fa-info-circle"></i> You haven't placed any orders yet.
+  </div>
+
+  <!-- Orders List -->
+  <div *ngFor="let order of paginatedOrders" class="card mb-4 shadow-sm border">
+    <div class="card-header bg-light d-flex justify-content-between align-items-center">
+      <div>
+       <h5 class="mb-1">Order</h5>
+        <small class="text-muted d-block">
+          Placed on: {{ order.orderDate | date: 'mediumDate' }}
+        </small>
+        <small>Status:
+          <span [ngClass]="getStatusClass(order.orderStatus)">
+            {{ order.orderStatus }}
+          </span>
+        </small>
+      </div>
+      <strong class="text-primary fs-5">₹{{ order.totalAmount | number: '1.2-2' }}</strong>
+    </div>
+
+    <div class="card-body">
+      <!-- Items -->
+      <h6 class="mb-2 fw-semibold">Items:</h6>
+      <ul class="list-group list-group-flush mb-3">
+        <li *ngFor="let item of order.items" class="list-group-item d-flex justify-content-between">
+          <span>{{ item.productName }} <span class="text-muted">× {{ item.quantity }}</span></span>
+          <span>₹{{ item.totalItemCost | number: '1.2-2' }}</span>
+        </li>
+      </ul>
+
+      <!-- 📦 Shipping Address -->
+      <div *ngIf="order.shippingAddress" class="bg-light p-3 rounded">
+        <h6 class="fw-semibold mb-1"><i class="fas fa-map-marker-alt me-1 text-danger"></i> Shipping Address</h6>
+        <p class="mb-0 small">
+          {{ order.shippingAddress.houseNo }}, {{ order.shippingAddress.street }}<br />
+          {{ order.shippingAddress.district }}, {{ order.shippingAddress.city }}<br />
+          {{ order.shippingAddress.state }} - {{ order.shippingAddress.pincode }}
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+  <nav *ngIf="totalPages > 1" class="mt-4">
+    <ul class="pagination justify-content-center">
+      <li class="page-item" [class.disabled]="currentPage === 1">
+        <button class="page-link" (click)="changePage(currentPage - 1)">Previous</button>
+      </li>
+      <li
+        class="page-item"
+        *ngFor="let page of [].constructor(totalPages); let i = index"
+        [class.active]="i + 1 === currentPage"
+      >
+        <button class="page-link" (click)="changePage(i + 1)">
+          {{ i + 1 }}
+        </button>
+      </li>
+      <li class="page-item" [class.disabled]="currentPage === totalPages">
+        <button class="page-link" (click)="changePage(currentPage + 1)">Next</button>
+      </li>
+    </ul>
+  </nav>
+</div>

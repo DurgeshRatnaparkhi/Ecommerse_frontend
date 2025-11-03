@@ -1,0 +1,127 @@
+<div
+  class="offcanvas offcanvas-end"
+  tabindex="-1"
+  id="cartSidebar"
+  aria-labelledby="cartSidebarLabel"
+>
+  <div class="offcanvas-header border-bottom">
+    <h5 class="offcanvas-title" id="cartSidebarLabel">Your Cart</h5>
+    <button
+      type="button"
+      class="btn-close"
+      data-bs-dismiss="offcanvas"
+      aria-label="Close"
+    ></button>
+  </div>
+
+  <div class="offcanvas-body d-flex flex-column">
+    <!-- Loading & Error -->
+    <div *ngIf="loading" class="text-center py-4">
+      <i class="fas fa-spinner fa-spin fa-2x text-primary"></i>
+      <p class="mt-2">Loading cart...</p>
+    </div>
+    <div *ngIf="error" class="text-danger text-center py-4">
+      {{ error }}
+    </div>
+
+    <!-- Empty Cart -->
+    <div
+      *ngIf="!loading && cart?.items?.length === 0"
+      class="text-center py-5 text-muted"
+    >
+      <i class="fas fa-shopping-cart fa-3x mb-3"></i>
+      <p>Your cart is empty</p>
+    </div>
+
+    <!-- Cart Items -->
+    <div
+      *ngIf="cart && cart.items.length > 0"
+      class="flex-grow-1 overflow-auto"
+    >
+      <div
+        *ngFor="let item of cart.items"
+        class="border-bottom py-3 d-flex justify-content-between align-items-start"
+      >
+        <!-- Product Image -->
+        <img
+          [src]="getSafeImage(item)"
+          class="me-3 rounded"
+          style="width: 60px; height: 60px; object-fit: cover"
+          [alt]="item.productName"
+          (error)="onImageError($event)"
+        />
+
+        <div class="w-100 pe-3">
+          <div class="fw-bold">{{ item.productName }}</div>
+          <div class="small text-muted">
+            ₹{{ item.price | number: '1.2-2' }} × {{ item.quantity }} =
+            <span class="fw-semibold">
+              ₹{{ item.totalItemCost | number: '1.2-2' }}
+            </span>
+          </div>
+          <div class="mt-2 d-flex align-items-center gap-2">
+            <button
+              class="btn btn-sm btn-outline-secondary"
+              (click)="updateQuantity(item.productId, item.quantity - 1)"
+              [disabled]="item.quantity <= 1"
+            >
+              −
+            </button>
+            <span>{{ item.quantity }}</span>
+            <button
+              class="btn btn-sm btn-outline-secondary"
+              (click)="updateQuantity(item.productId, item.quantity + 1)"
+              [disabled]="item.quantity >= item.quantityAvailable"
+            >
+              +
+            </button>
+          </div>
+          <div
+            *ngIf="item.quantityAvailable === 0"
+            class="text-danger small mt-1"
+          >
+            Out of stock
+          </div>
+        </div>
+
+        <button
+          class="btn btn-sm btn-danger"
+          (click)="removeItem(item.productId)"
+          title="Remove item"
+        >
+          <i class="fas fa-trash-alt"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Cart Summary -->
+    <div *ngIf="cart && cart.items.length > 0" class="border-top pt-3 mt-3">
+      <div class="d-flex justify-content-between mb-2">
+        <span class="text-muted">Subtotal</span>
+        <span class="fw-bold">₹{{ getSubtotal() | number: '1.2-2' }}</span>
+      </div>
+      <div class="d-flex justify-content-between mb-2">
+        <span class="text-muted">Shipping</span>
+        <span class="fw-bold">₹0.00</span>
+      </div>
+      <div class="d-flex justify-content-between mb-3">
+        <span class="fw-bold">Total</span>
+        <span class="fw-bold">₹{{ getSubtotal() | number: '1.2-2' }}</span>
+      </div>
+
+      <button class="btn btn-success w-100 mb-2" (click)="placeOrder()">
+        <i class="fas fa-check me-1"></i> Place Order
+      </button>
+
+      <button class="btn btn-warning w-100 mb-2" (click)="clearCartItems()">
+        <i class="fas fa-trash me-1"></i> Clear Cart
+      </button>
+
+      <div class="text-center mt-2">
+        <a href="#" class="text-decoration-none" data-bs-dismiss="offcanvas">
+          ← Continue Shopping
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

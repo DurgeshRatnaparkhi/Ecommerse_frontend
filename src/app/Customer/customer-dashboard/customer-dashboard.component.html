@@ -1,0 +1,17 @@
+<div class="customer-dashboard">
+  <!-- Sidebar Navigation -->
+  <div class="sidebar">
+    <h3 class="greeting">Hello, {{ customerName }} 👋</h3>
+    <ul class="nav-links">
+      <li routerLink="profile" routerLinkActive="active">Profile Info</li>
+      <li routerLink="wishlist" routerLinkActive="active">Wishlist</li>
+      <li routerLink="orders" routerLinkActive="active">My Orders</li>
+      <li (click)="logout()">Logout</li>
+    </ul>
+  </div>
+
+  <!-- Right Side Loads Children -->
+  <div class="dashboard-content">
+    <router-outlet></router-outlet>
+  </div>
+</div>

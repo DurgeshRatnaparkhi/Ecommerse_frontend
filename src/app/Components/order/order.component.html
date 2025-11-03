@@ -1,0 +1,217 @@
+<div class="container py-4">
+  <div *ngIf="!orderPlaced && summary; else thankYou">
+    <div class="row">
+      <!-- Left Column: Billing Details -->
+      <div class="col-md-7 mb-4">
+        <div class="card p-4 shadow-sm">
+          <h4 class="mb-3 fw-semibold">Billing Details</h4>
+
+          <!-- Checkbox: Ordering for someone else -->
+          <div class="form-check mb-4">
+            <input
+              class="form-check-input"
+              type="checkbox"
+              id="forSomeoneElse"
+              [(ngModel)]="isForSomeoneElse"
+            />
+            <label class="form-check-label" for="forSomeoneElse">
+              Ordering for someone else?
+            </label>
+          </div>
+
+          <!-- Ordered By Info -->
+          <div class="mb-4">
+            <label class="form-label fw-semibold">Ordered By <span class="text-danger">*</span></label>
+
+            <!-- If ordering for self -->
+            <div *ngIf="!isForSomeoneElse" class="form-control bg-light">
+              {{ customerName }}
+            </div>
+
+            <!-- If ordering for someone else -->
+            <div *ngIf="isForSomeoneElse" class="row g-2 mt-1">
+              <div class="col-md-6">
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="First Name"
+                  [(ngModel)]="firstName"
+                />
+              </div>
+              <div class="col-md-6">
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Last Name"
+                  [(ngModel)]="lastName"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Previous Addresses Dropdown -->
+<div *ngIf="previousAddresses.length > 0" class="mb-3">
+  <label class="form-label fw-semibold">Choose Previous Address</label>
+  <select
+    class="form-select"
+    [(ngModel)]="selectedPreviousAddressId"
+    (change)="onSelectPreviousAddress()"
+  >
+    <option [ngValue]="null">-- Select Address --</option>
+    <option *ngFor="let addr of previousAddresses" [ngValue]="addr">
+      {{ addr.houseNo }}, {{ addr.street }}, {{ addr.city }}, {{ addr.state }} - {{ addr.pincode }}
+    </option>
+  </select>
+</div>
+
+
+          <!-- Shipping Address -->
+          <h5 class="fw-semibold mb-2">Shipping Address <span class="text-danger">*</span></h5>
+          <div class="row g-2 mb-3">
+            <div class="col-md-6">
+              <input
+                type="text"
+                class="form-control"
+                placeholder="House No."
+                [(ngModel)]="address.houseNo"
+              />
+            </div>
+            <div class="col-md-6">
+              <input
+                type="text"
+                class="form-control"
+                placeholder="Street"
+                [(ngModel)]="address.street"
+              />
+            </div>
+            <div class="col-md-6">
+              <input
+                type="text"
+                class="form-control"
+                placeholder="District"
+                [(ngModel)]="address.district"
+              />
+            </div>
+            <div class="col-md-6">
+              <input
+                type="text"
+                class="form-control"
+                placeholder="City"
+                [(ngModel)]="address.city"
+              />
+            </div>
+            <div class="col-md-6">
+              <input
+                type="text"
+                class="form-control"
+                placeholder="State"
+                [(ngModel)]="address.state"
+              />
+            </div>
+            <div class="col-md-6">
+              <input
+                type="number"
+                class="form-control"
+                placeholder="Pincode"
+                [(ngModel)]="address.pincode"
+                min="100000"
+                max="999999"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Order Summary -->
+      <div class="col-md-5">
+        <div class="card p-4 shadow-sm">
+          <h4 class="mb-3 fw-semibold">Order Summary</h4>
+
+          <div *ngFor="let item of summary.products" class="d-flex justify-content-between mb-1">
+            <span>{{ item.productName }} × {{ item.quantity }}</span>
+            <span>₹{{ item.totalItemCost }}</span>
+          </div>
+
+          <hr />
+
+          <div class="d-flex justify-content-between">
+            <span class="text-muted">Subtotal</span>
+            <span class="fw-semibold">₹{{ summary.subtotal }}</span>
+          </div>
+          <div class="d-flex justify-content-between">
+            <span class="text-muted">Tax (18%)</span>
+            <span class="fw-semibold">₹{{ summary.tax }}</span>
+          </div>
+          <div class="d-flex justify-content-between mb-3">
+            <span class="fw-bold">Total</span>
+            <span class="fw-bold">₹{{ summary.totalAmount }}</span>
+          </div>
+
+          <!-- Payment Method -->
+          <h5 class="mb-2">Payment Method</h5>
+          <div class="form-check mb-2">
+            <input
+              class="form-check-input"
+              type="radio"
+              id="razorpay"
+              value="RAZORPAY"
+              [(ngModel)]="paymentMethod"
+              name="paymentMethod"
+            />
+            <label class="form-check-label" for="razorpay">
+              Online Payment (Razorpay)
+            </label>
+          </div>
+          <div class="form-check mb-3">
+            <input
+              class="form-check-input"
+              type="radio"
+              id="cod"
+              value="COD"
+              [(ngModel)]="paymentMethod"
+              name="paymentMethod"
+            />
+            <label class="form-check-label" for="cod">Cash on Delivery</label>
+          </div>
+
+          <!-- Terms Checkbox -->
+          <div class="form-check mb-3">
+            <input
+              type="checkbox"
+              class="form-check-input"
+              id="agreeTerms"
+              [(ngModel)]="agreeTerms"
+            />
+            <label class="form-check-label" for="agreeTerms">
+              I agree to the terms and conditions
+            </label>
+          </div>
+
+          <button
+            class="btn btn-primary w-100"
+            (click)="placeOrder()"
+            [disabled]="!agreeTerms"
+          >
+            Place Order
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #thankYou>
+  <div class="text-center mt-5">
+    <h2 class="text-success mb-3">🎉 Thank You for Your Order!</h2>
+    <p>Your order has been placed successfully.</p>
+
+    <div class="d-flex justify-content-center gap-2 mt-4">
+      <a routerLink="/customer/dashboard" class="btn btn-primary px-4">
+        <i class="fas fa-tachometer-alt me-1"></i> Go to Dashboard
+      </a>
+      <a routerLink="/products" class="btn btn-outline-secondary px-4">
+        <i class="fas fa-shopping-cart me-1"></i> Continue Shopping
+      </a>
+    </div>
+  </div>
+</ng-template>

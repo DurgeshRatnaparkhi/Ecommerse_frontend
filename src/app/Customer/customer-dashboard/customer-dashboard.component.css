@@ -1,0 +1,54 @@
+.customer-dashboard {
+  display: flex;
+  min-height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 240px;
+  background-color: #343a40;
+  color: white;
+  padding: 20px;
+  border-right: 1px solid #ddd;
+}
+
+.greeting {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  color: #ffc107;
+}
+
+.nav-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-links li {
+  padding: 10px 15px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background 0.2s ease;
+}
+
+.nav-links li:hover,
+.nav-links li.active {
+  background-color: #495057;
+}
+
+/* Main Content */
+.dashboard-content {
+  flex: 1;
+  padding: 30px;
+  background-color: #f8f9fa;
+}
+
+.dashboard-content h2 {
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.dashboard-content p {
+  color: #555;
+}

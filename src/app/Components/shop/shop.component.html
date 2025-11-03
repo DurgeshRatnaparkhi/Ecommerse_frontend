@@ -1,0 +1,149 @@
+<div class="container py-4">
+  <div class="row mb-3">
+    <!-- Filters Sidebar -->
+    <aside class="col-md-3 mb-4">
+      <div class="p-3 bg-light rounded shadow-sm sticky-top" style="top: 5rem; z-index: 1;">
+        <h5 class="mb-4 text-primary border-bottom pb-2">Filters</h5>
+
+        <!-- Category Filter -->
+        <section class="mb-3">
+          <div class="d-flex align-items-center justify-content-between mb-2" style="cursor:pointer" (click)="toggleFilter('category')">
+            <strong class="mb-0">Category</strong>
+            <small class="text-muted">{{ filterExpanded['category'] ? '▲' : '▼' }}</small>
+          </div>
+
+          <div *ngIf="filterExpanded['category']" class="ps-1">
+            <div *ngFor="let cat of categories" class="form-check mb-1">
+              <input class="form-check-input" type="radio" name="category" [value]="cat" [(ngModel)]="selectedCategory" (change)="onFilterChange()" id="cat-{{ cat }}" />
+              <label class="form-check-label" for="cat-{{ cat }}">{{ cat }}</label>
+            </div>
+
+            <div class="form-check mt-2">
+              <input class="form-check-input" type="radio" name="category" value="" [(ngModel)]="selectedCategory" (change)="onFilterChange()" id="cat-all" />
+              <label class="form-check-label fw-semibold" for="cat-all">All Categories</label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Price Range -->
+        <section class="mb-3">
+          <div class="d-flex align-items-center justify-content-between mb-2" style="cursor:pointer" (click)="toggleFilter('price')">
+            <strong class="mb-0">Price Range</strong>
+            <small class="text-muted">{{ filterExpanded['price'] ? '▲' : '▼' }}</small>
+          </div>
+
+          <div *ngIf="filterExpanded['price']" class="ps-1">
+            <input type="number" class="form-control mb-2" placeholder="Min Price" [(ngModel)]="minPrice" (ngModelChange)="onFilterChange()" min="0" />
+            <input type="number" class="form-control" placeholder="Max Price" [(ngModel)]="maxPrice" (ngModelChange)="onFilterChange()" min="0" />
+          </div>
+        </section>
+
+        <!-- Availability -->
+        <section class="mb-3">
+          <div class="d-flex align-items-center justify-content-between mb-2" style="cursor:pointer" (click)="toggleFilter('availability')">
+            <strong class="mb-0">Availability</strong>
+            <small class="text-muted">{{ filterExpanded['availability'] ? '▲' : '▼' }}</small>
+          </div>
+
+          <div *ngIf="filterExpanded['availability']" class="ps-1">
+            <select class="form-select" [(ngModel)]="availability" (change)="onFilterChange()">
+              <option value="all">All</option>
+              <option value="in-stock">In Stock</option>
+              <option value="out-of-stock">Out of Stock</option>
+            </select>
+          </div>
+        </section>
+
+        <!-- Sort Options -->
+        <section class="mb-3">
+          <div class="d-flex align-items-center justify-content-between mb-2" style="cursor:pointer" (click)="toggleFilter('sort')">
+            <strong class="mb-0">Sort By</strong>
+            <small class="text-muted">{{ filterExpanded['sort'] ? '▲' : '▼' }}</small>
+          </div>
+
+          <div *ngIf="filterExpanded['sort']" class="ps-1">
+            <select class="form-select" [(ngModel)]="sortOption" (change)="onFilterChange()">
+              <option value="">Default</option>
+              <option value="priceAsc">Price: Low to High</option>
+              <option value="priceDesc">Price: High to Low</option>
+              <option value="newest">New Arrivals</option>
+            </select>
+          </div>
+        </section>
+
+        <button class="btn btn-outline-danger w-100 mt-2" (click)="clearFilters()">Clear Filters</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="col-lg-9 col-md-8">
+      <div *ngIf="loading" class="text-center py-5">
+        <div class="spinner-border text-primary" role="status"></div>
+      </div>
+
+      <div *ngIf="!loading && products.length === 0" class="alert alert-info text-center">
+        No products found.
+      </div>
+
+      <!-- Products Grid -->
+      <div class="row g-3">
+        <div class="col-12 col-sm-6 col-md-4" *ngFor="let product of products; trackBy: trackByProduct">
+          <div class="card h-100 shadow-sm rounded overflow-hidden card-hover-zoom">
+            <div class="position-relative">
+              <img [src]="backendUrl + product.imageUrl" [alt]="product.name" class="card-img-top" style="height: 200px; object-fit: cover;" />
+              <span class="badge position-absolute top-0 start-0 m-2 rounded-pill px-3 py-2" 
+                    [ngClass]="availableQuantity(product) > 0 ? 'bg-success' : 'bg-danger'">
+                {{ availableQuantity(product) > 0 ? 'In Stock' : 'Out of Stock' }}
+              </span>
+            </div>
+
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title fw-bold">{{ product.name }}</h5>
+              <p class="card-text text-success fw-semibold fs-5 mb-1">₹{{ product.price | number:'1.0-2' }}</p>
+              <p class="text-muted mb-2 small fst-italic">{{ product.brand }}</p>
+
+             <!-- Product Rating -->
+<div class="d-flex align-items-center mb-2">
+  <ng-container *ngFor="let star of [1,2,3,4,5]">
+    <i class="fa"
+       [class.fa-star]="star <= (product.avgRating ?? 0)"
+       [class.fa-star-half-o]="star > (product.avgRating ?? 0) && star - (product.avgRating ?? 0) < 1"
+       [class.fa-star-o]="star > (product.avgRating ?? 0)"
+       style="color: gold;">
+    </i>
+  </ng-container>
+  <small class="ms-2 text-muted">({{ product.reviewCount ?? 0 }})</small>
+</div>
+
+
+              <div class="mt-auto">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <button class="btn btn-sm btn-outline-primary flex-fill me-2"
+                          (click)="addToCart(product)"
+                          [disabled]="availableQuantity(product) === 0"
+                          [title]="availableQuantity(product) === 0 ? 'Out of stock' : 'Add to cart'">
+                    <i class="fas fa-plus me-1"></i> Add to Cart
+                  </button>
+
+                  <button class="btn btn-sm btn-light border-0"
+                          (click)="addToWishlist(product)"
+                          [attr.aria-pressed]="isInWishlist(product.id)"
+                          [disabled]="processingWishlist.has(product.id)"
+                          [title]="isInWishlist(product.id) ? 'Remove from wishlist' : 'Add to wishlist'">
+                    <i class="fs-5" [ngClass]="isInWishlist(product.id) ? 'fas fa-heart text-danger' : 'far fa-heart text-danger'"></i>
+                  </button>
+                </div>
+
+                <button class="btn btn-sm btn-outline-secondary w-100 mt-1"
+                        [routerLink]="['/review']" 
+                        [queryParams]="{ productId: product.id }">
+                  <i class="far fa-edit me-1"></i> Write a Review
+                </button>
+              </div>
+            </div>
+          </div>
+        </div> <!-- product col -->
+      </div> <!-- row -->
+    </main>
+  </div>
+</div>

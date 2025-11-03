@@ -1,0 +1,161 @@
+<div class="card">
+  <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+    <h5 class="mb-0">Product Management</h5>
+    <button class="btn btn-light" (click)="openAddModal()">Add Product</button>
+  </div>
+  <div class="card-body">
+    <div class="mb-3">
+      <input type="text" class="form-control" placeholder="Search products by name" [(ngModel)]="searchTerm" (ngModelChange)="filterProducts()">
+    </div>
+    <div class="table-responsive">
+    <table class="table table-hover">
+      <thead>
+        <tr>
+          <th>Image</th>
+          <th>Name</th>
+          <th>Price</th>
+          <th>Available Quantity</th>
+          <th>Category</th>
+          <th>Brand</th>
+          <th>Description</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let product of filteredProducts">
+          <td class="position-relative">
+          <ng-container *ngIf="product.isActive && product.quantityAvailable > 0; else outOfStock">
+              <img [src]="getImageUrl(product.imageUrl)" class="product-image" alt="Product Image" (click)="openImageModal(product.imageUrl)">
+            </ng-container>
+            <ng-template #outOfStock>
+              <div class="position-relative">
+                <img [src]="getImageUrl(product.imageUrl)" class="product-image out-of-stock-img" alt="Product Image" (click)="openImageModal(product.imageUrl)">
+                <span class="out-of-stock-stamp">Out of Stock</span>
+              </div>
+            </ng-template>
+          </td>
+          <td>{{ product.name }}</td>
+          <td>{{ product.price | currency }}</td>
+          <td>{{ product.quantityAvailable }}</td>
+          <td>{{ product.category }}</td>
+          <td>{{ product.brand }}</td>
+          <td>{{ product.description }}</td>
+          <td>
+            <button class="btn btn-sm btn-primary me-2" (click)="openEditModal(product)">
+              <i class="bi bi-pencil-fill"></i>
+            </button>
+            <button class="btn btn-sm btn-danger" (click)="openDeleteModal(product)">
+              <i class="bi bi-trash-fill"></i>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</div>
+
+<!-- Add/Edit Modal -->
+<ng-template #productModal let-modal>
+  <div class="modal-header">
+    <h5 class="modal-title">{{ isEditMode ? 'Edit Product' : 'Add Product' }}</h5>
+    <button type="button" class="btn-close" (click)="modal.dismiss()"></button>
+  </div>
+  <div class="modal-body">
+    <form #productForm="ngForm" (ngSubmit)="saveProduct()">
+      <!-- Name -->
+<div class="mb-3">
+  <label for="name" class="form-label">Name</label>
+  <input type="text" class="form-control" id="name" [(ngModel)]="currentProduct.name" name="name" required maxlength="100">
+  <div *ngIf="productForm.submitted && !currentProduct.name" class="text-danger">Name is required.</div>
+</div>
+
+<!-- Price -->
+<div class="mb-3">
+  <label for="price" class="form-label">Price</label>
+  <input type="number" class="form-control" id="price" [(ngModel)]="currentProduct.price" name="price" required min="1">
+  <div *ngIf="productForm.submitted && currentProduct.price < 1" class="text-danger">Price must be at least 1.</div>
+</div>
+
+<!-- Quantity -->
+<div class="mb-3">
+  <label for="quantityAvailable" class="form-label">Available Quantity</label>
+  <input type="number" class="form-control" id="quantityAvailable" [(ngModel)]="currentProduct.quantityAvailable" name="quantityAvailable" required min="0">
+  <div *ngIf="productForm.submitted && currentProduct.quantityAvailable < 0" class="text-danger">Quantity cannot be negative.</div>
+</div>
+
+<!-- Category -->
+<div class="mb-3">
+  <label for="category" class="form-label">Category</label>
+  <input type="text" class="form-control" id="category" [(ngModel)]="currentProduct.category" name="category" required maxlength="50">
+  <div *ngIf="productForm.submitted && !currentProduct.category" class="text-danger">Category is required.</div>
+</div>
+
+<!-- Brand -->
+<div class="mb-3">
+  <label for="brand" class="form-label">Brand</label>
+  <input type="text" class="form-control" id="brand" [(ngModel)]="currentProduct.brand" name="brand" required maxlength="50">
+  <div *ngIf="productForm.submitted && !currentProduct.brand" class="text-danger">Brand is required.</div>
+</div>
+
+<!-- Description -->
+<div class="mb-3">
+  <label for="description" class="form-label">Description</label>
+  <textarea class="form-control" id="description" [(ngModel)]="currentProduct.description" name="description" required maxlength="500"></textarea>
+  <div *ngIf="productForm.submitted && !currentProduct.description" class="text-danger">Description is required.</div>
+</div>
+
+<!-- Image Upload (Optional) -->
+<div class="mb-3">
+  <label for="image" class="form-label">Image</label>
+  <input type="file" class="form-control" id="image" (change)="onFileSelected($event)" accept="image/*">
+</div>
+
+      <div class="mb-3 form-check">
+        <input type="checkbox" class="form-check-input" id="isActive" [(ngModel)]="currentProduct.isActive" name="isActive">
+        <label class="form-check-label" for="isActive">Active</label>
+      </div>
+      <button type="submit" class="btn btn-primary">Save</button>
+    </form>
+  </div>
+</ng-template>
+
+<!-- Delete Confirmation Modal -->
+<ng-template #deleteModal let-modal>
+  <div class="modal-header">
+    <h5 class="modal-title">Confirm Delete</h5>
+    <button type="button" class="btn-close" (click)="modal.dismiss()"></button>
+  </div>
+  <div class="modal-body">
+    <p>Are you sure you want to delete {{ currentProduct.name }}?</p>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" (click)="modal.dismiss()">Cancel</button>
+    <button type="button" class="btn btn-danger" (click)="confirmDelete()">Delete</button>
+  </div>
+</ng-template>
+
+<!-- Image Preview Modal -->
+<ng-template #imageModal let-modal>
+  <div class="modal-header">
+    <h5 class="modal-title">Product Image</h5>
+    <button type="button" class="btn-close" (click)="modal.dismiss()"></button>
+  </div>
+  <!-- <div class="modal-body text-center">
+    <img [src]="selectedImageUrl" class="img-fluid" alt="Product Image">
+  </div> -->
+
+   <div *ngFor="let product of filteredProducts">
+            <ng-container *ngIf="product.isActive && product.quantityAvailable > 0; else outOfStock">
+              <div class="modal-body text-center">
+                 <img [src]="selectedImageUrl" class="img-fluid text-center" alt="Product Image">
+              </div> 
+            </ng-container>
+            <ng-template #outOfStock>
+              <div class="modal-body text-center position-relative">
+                <img [src]="selectedImageUrl" class="img-fluid text-center out-of-stock-img" alt="Product Image">
+                <span class="out-of-stock-stamp">Out of Stock</span>
+              </div>
+            </ng-template>
+          </div>
+</ng-template>

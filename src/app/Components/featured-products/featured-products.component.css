@@ -1,0 +1,75 @@
+.product-img {
+  height: 200px;
+  object-fit: contain;
+  padding: 15px;
+  background-color: #fff;
+}
+
+.product-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Position Quick View button centrally */
+.overlay-hover button.quick-view {
+  font-weight: 600;
+}
+
+/* Stock Badges */
+.badge.bg-success {
+  background-color: #28a745 !important; /* bootstrap green */
+  font-weight: 600;
+  padding: 0.35em 0.7em;
+  font-size: 0.8rem;
+}
+
+.badge.bg-danger {
+  background-color: #dc3545 !important; /* bootstrap red */
+  font-weight: 600;
+  padding: 0.35em 0.7em;
+  font-size: 0.8rem;
+}
+
+/* Add to Cart and Out of Stock buttons */
+.btn-primary.btn-sm {
+  font-size: 0.9rem;
+  padding: 0.375rem 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-outline-danger.btn-sm {
+  font-size: 0.9rem;
+  padding: 0.375rem 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Icon spacing */
+.btn i.fas {
+  margin-right: 0.4rem;
+}
+
+/* Wishlist button */
+.btn-light.btn-sm.border-0.p-0 {
+  cursor: pointer;
+}
+
+.btn-light.btn-sm.border-0.p-0 i.fas.fa-heart {
+  color: #dc3545;
+  transition: color 0.3s ease;
+}
+
+.btn-light.btn-sm.border-0.p-0:hover i.fas.fa-heart {
+  color: #a71d2a;
+}
+

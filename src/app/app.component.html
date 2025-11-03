@@ -1,0 +1,11 @@
+<ng-container *ngIf="!isAdminRoute()">
+  <app-header></app-header>
+</ng-container>
+
+<router-outlet></router-outlet>
+
+<app-cart-sidebar></app-cart-sidebar>
+
+<ng-container *ngIf="!isAdminRoute()">
+  <app-footer></app-footer>
+</ng-container>

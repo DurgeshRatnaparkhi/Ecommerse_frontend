@@ -1,0 +1,105 @@
+<div class="signup-container">
+  <div class="signup-card">
+    <h2 class="signup-title">Create Your Account</h2>
+
+    <form [formGroup]="signupForm" (ngSubmit)="onSubmit()" class="form-grid" novalidate>
+
+      <!-- Full Name -->
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" formControlName="fullName" />
+        <div *ngIf="f['fullName'].touched && f['fullName'].invalid" class="error-text">
+          <ng-container *ngIf="f['fullName'].errors?.['required']">Full Name is required</ng-container>
+          <ng-container *ngIf="f['fullName'].errors?.['pattern']">Only alphabets and spaces allowed</ng-container>
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" formControlName="email" />
+        <div *ngIf="f['email'].touched && f['email'].invalid" class="error-text">
+          <ng-container *ngIf="f['email'].errors?.['required']">Email is required</ng-container>
+          <ng-container *ngIf="f['email'].errors?.['email']">Enter a valid email.</ng-container>
+        </div>
+      </div>
+
+      <!-- Phone -->
+      <div class="form-group">
+        <label>Phone</label>
+        <input type="tel" formControlName="phone" />
+        <div *ngIf="f['phone'].touched && f['phone'].invalid" class="error-text">
+          <ng-container *ngIf="f['phone'].errors?.['required']">Phone number is required</ng-container>
+          <ng-container *ngIf="f['phone'].errors?.['pattern']">Enter a valid Indian number (10 digits).</ng-container>
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div class="form-group password-group">
+        <label>Password</label>
+        <div class="input-icon">
+          <input [type]="showPassword ? 'text' : 'password'" class="form-control" formControlName="password" 
+          maxlength="16" />
+          <span class="eye-icon" (click)="showPassword = !showPassword">
+            <i class="fa" [ngClass]="showPassword ? 'fa-eye-slash' : 'fa-eye'"></i>
+          </span>
+        </div>
+        <div class="strength-meter">
+          <div class="strength-bar" [ngClass]="passwordStrengthClass"></div>
+        </div>
+        <small class="strength-label">{{ passwordStrengthLabel }}</small>
+        
+        <div class="error-text" *ngIf="f['password'].touched && f['password'].invalid">
+          <ng-container *ngIf="f['password'].errors?.['required']">Password is required</ng-container>
+          <ng-container *ngIf="f['password'].errors?.['minlength']">Minimum 8 characters</ng-container>
+          <ng-container *ngIf="f['password'].errors?.['maxlength']">Maximum 16 characters</ng-container> 
+        </div>
+      </div>
+
+      <!-- Confirm Password -->
+      <div class="form-group password-group">
+        <label>Confirm Password</label>
+        <div class="input-icon">
+          <input [type]="showConfirmPassword ? 'text' : 'password'" class="form-control" formControlName="confirmPassword"  maxlength="16"/>
+          <span class="eye-icon" (click)="showConfirmPassword = !showConfirmPassword">
+            <i class="fa" [ngClass]="showConfirmPassword ? 'fa-eye-slash' : 'fa-eye'"></i>
+          </span>
+        </div>
+        <div class="error-text" *ngIf="signupForm.errors?.['mismatch'] && f['confirmPassword'].touched">
+          Passwords do not match
+        </div>
+        <div class="error-text" *ngIf="f['confirmPassword'].touched && f['confirmPassword'].errors?.['required']">
+          Confirm Password is required
+        </div>
+      </div>
+
+      <!-- Gender -->
+      <div class="form-group">
+        <label>Gender</label>
+        <select class="form-control" formControlName="gender">
+          <option value="" disabled>Select Gender</option>
+          <option value="MALE">Male</option>
+          <option value="FEMALE">Female</option>
+          <option value="OTHER">Other</option>
+        </select>
+        <div class="error-text" *ngIf="f['gender'].touched && f['gender'].invalid">
+          Select gender
+        </div>
+      </div>
+
+      <!-- DOB -->
+      <div class="form-group">
+        <label>Date of Birth</label>
+        <input type="date" class="form-control" formControlName="dateOfBirth" />
+        <div class="error-text" *ngIf="f['dateOfBirth'].touched && f['dateOfBirth'].invalid">
+          DOB is required
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <button type="submit" class="btn-submit" [disabled]="signupForm.invalid">
+        Sign Up
+      </button>
+    </form>
+  </div>
+</div>

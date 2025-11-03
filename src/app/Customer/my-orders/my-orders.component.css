@@ -1,0 +1,57 @@
+.orders-container {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.order-card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.order-card h4 {
+  margin-bottom: 8px;
+  color: #333;
+}
+
+.order-card p {
+  margin: 4px 0;
+  color: #555;
+}
+
+.products ul {
+  padding-left: 20px;
+}
+
+.products li {
+  font-size: 15px;
+  color: #444;
+}
+
+.card {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.badge {
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+}
+
+.pagination .page-link {
+  cursor: pointer;
+}
+
+.card-header h5 {
+  font-weight: 600;
+}
+
+.card-body h6 {
+  font-weight: 600;
+}

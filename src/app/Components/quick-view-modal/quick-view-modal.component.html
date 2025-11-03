@@ -1,0 +1,60 @@
+<div class="modal fade" id="quickViewModal" tabindex="-1" aria-labelledby="quickViewModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="quickViewModalLabel">Product Quick View</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row">
+          <div class="col-md-6">
+            <img id="modal-image" src="" alt="Product" class="img-fluid rounded">
+          </div>
+          <div class="col-md-6">
+            <h2 id="modal-name" class="h4 fw-bold mb-2"></h2>
+            <div class="d-flex align-items-center mb-2">
+              <div class="d-flex">
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star text-warning"></i>
+              </div>
+              <span class="text-muted ms-2">(42 reviews)</span>
+            </div>
+            <div class="mb-3">
+              <span id="modal-price" class="h4 text-primary"></span>
+              <span id="modal-old-price" class="text-muted text-decoration-line-through ms-2"></span>
+            </div>
+            <p id="modal-description" class="text-muted mb-3">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            <div class="mb-3">
+              <label class="form-label">Color:</label>
+              <div class="d-flex">
+                <button class="btn btn-sm rounded-circle bg-primary me-2" style="width: 24px; height: 24px;"></button>
+                <button class="btn btn-sm rounded-circle bg-dark me-2" style="width: 24px; height: 24px;"></button>
+                <button class="btn btn-sm rounded-circle bg-danger" style="width: 24px; height: 24px;"></button>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Size:</label>
+              <div class="d-flex">
+                <button class="btn btn-outline-secondary btn-sm me-2">S</button>
+                <button class="btn btn-outline-secondary btn-sm me-2">M</button>
+                <button class="btn btn-outline-secondary btn-sm me-2">L</button>
+                <button class="btn btn-outline-secondary btn-sm">XL</button>
+              </div>
+            </div>
+            <div class="d-flex align-items-center">
+              <div class="input-group me-3" style="width: 120px;">
+                <button class="btn btn-outline-secondary">-</button>
+                <input type="text" class="form-control text-center" value="1">
+                <button class="btn btn-outline-secondary">+</button>
+              </div>
+              <button class="btn btn-primary flex-grow-1 add-to-cart-modal">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

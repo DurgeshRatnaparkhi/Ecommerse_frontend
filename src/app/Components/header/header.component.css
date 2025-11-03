@@ -1,0 +1,110 @@
+/* =========================
+   HEADER LAYOUT
+   ========================= */
+.d-flex.align-items-center.ms-auto.gap-2 {
+  gap: 8px !important; /* reduce space between wishlist & cart */
+}
+
+/* =========================
+   SEARCH BAR
+   ========================= */
+.input-group.input-group-sm .form-control {
+  height: 40px;
+  font-size: 0.9rem;
+}
+
+.input-group.input-group-sm .btn {
+  height: 40px;
+  padding: 0 14px;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.input-group.input-group-sm .btn i {
+  font-size: 1rem;
+}
+
+/* =========================
+   ICONS & BADGES
+   ========================= */
+.nav-icon-link,
+button.nav-icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  position: relative;
+  border-radius: 6px;
+  color: #333;
+  transition: background 0.15s ease;
+  text-decoration: none;  
+  border: none;            
+  background: transparent; 
+  outline: none;           
+  padding: 0;              
+  cursor: pointer;         
+}
+
+.nav-icon-link:hover,
+button.nav-icon-link:hover {
+  background: rgba(0, 0, 0, 0.05);
+  transform: translateY(-1px);
+}
+
+/* Badge inside header */
+.nav-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 1.2rem;
+  height: 1.2rem;
+  font-size: 0.7rem;
+  padding: 0 4px;
+  border-radius: 50%;
+  line-height: 1.2rem;
+  text-align: center;
+  border: 2px solid #fff;
+}
+
+/* Badge colors */
+.nav-badge.bg-danger {
+  background: #dc3545;
+  color: #fff;
+}
+
+.nav-badge.bg-primary {
+  background: #0d6efd;
+  color: #fff;
+}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+@media (max-width: 768px) {
+  .d-none.d-lg-flex.me-2 {
+    display: none !important; /* hide search on small screens */
+  }
+  .nav-icon-link,
+  button.nav-icon-link {
+    width: 2.2rem;
+    height: 2.2rem;
+  }
+  .nav-badge {
+    top: -3px;
+    right: -3px;
+    font-size: 0.65rem;
+    min-width: 1rem;
+    height: 1rem;
+    line-height: 1rem;
+  }
+}
+
+/* Optional: remove focus outline for accessibility (click/focus) */
+.nav-icon-link:focus,
+button.nav-icon-link:focus {
+  outline: none;
+  box-shadow: none;
+}

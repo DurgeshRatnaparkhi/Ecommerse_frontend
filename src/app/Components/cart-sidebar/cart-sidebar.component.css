@@ -1,0 +1,99 @@
+/* Cart Sidebar Container */
+#cartSidebar {
+  position: fixed;
+  top: 0;
+  right: -350px; /* Hidden by default, slide in */
+  width: 350px;
+  height: 100vh;
+  background-color: #fff;
+  box-shadow: -3px 0 8px rgba(0,0,0,0.2);
+  z-index: 1050; /* Above other content */
+  overflow-y: auto;
+  transition: right 0.3s ease-in-out;
+  display: flex;
+  flex-direction: column;
+}
+
+/* When sidebar is active / shown */
+#cartSidebar.show {
+  right: 0;
+}
+
+/* Sidebar Header */
+#cartSidebar .sidebar-header {
+  padding: 16px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  border-bottom: 1px solid #ddd;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Close button */
+#cartSidebar .close-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* Cart items container */
+#cartSidebar .cart-items {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+/* Each cart item */
+#cartSidebar .cart-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 8px;
+}
+
+/* Cart item details */
+#cartSidebar .cart-item-details {
+  flex-grow: 1;
+}
+
+#cartSidebar .cart-item-name {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+#cartSidebar .cart-item-qty-price {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+/* Sidebar Footer */
+#cartSidebar .sidebar-footer {
+  padding: 16px;
+  border-top: 1px solid #ddd;
+}
+
+/* Total amount */
+#cartSidebar .total-amount {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+}
+
+/* Checkout button */
+#cartSidebar .checkout-btn {
+  width: 100%;
+  padding: 12px;
+  background-color: #007bff;
+  color: white;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+#cartSidebar .checkout-btn:hover {
+  background-color: #0056b3;
+}

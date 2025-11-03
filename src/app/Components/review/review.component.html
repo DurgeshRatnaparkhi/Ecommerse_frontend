@@ -1,0 +1,65 @@
+<div class="review-section">
+  <!-- Average Rating -->
+  <div class="average-rating">
+    <h3>Customer Reviews</h3>
+    <div class="avg-stars">
+      <span class="avg-number">{{ averageRating | number: '1.1-1' }}/5</span>
+      <span class="stars">
+        <ng-container *ngFor="let star of [1,2,3,4,5]">
+          <i class="fa" [class.fa-star]="star <= averageRating" [class.fa-star-half-o]="star > averageRating && star - averageRating < 1" [class.fa-star-o]="star > averageRating"></i>
+        </ng-container>
+      </span>
+      <span class="total-reviews">({{ reviews.length }} reviews)</span>
+    </div>
+
+    <!-- Rating Breakdown -->
+    <div class="rating-breakdown">
+      <div *ngFor="let star of [5,4,3,2,1]" class="rating-row">
+        <span>{{ star }} <i class="fa fa-star"></i></span>
+        <div class="bar-container">
+          <div class="bar-fill" [style.width.%]="(ratingBreakdown[star] / reviews.length) * 100"></div>
+        </div>
+        <span>{{ ratingBreakdown[star] || 0 }}</span>
+      </div>
+    </div>
+  </div>
+
+  <hr />
+
+  <!-- Review List -->
+  <div *ngIf="reviews.length > 0; else noReviews">
+    <div class="review-card" *ngFor="let r of reviews">
+      <div class="review-header">
+        <strong>{{ r.userName }}</strong>
+        <span class="stars">
+          <ng-container *ngFor="let star of [1,2,3,4,5]">
+            <i class="fa" [class.fa-star]="star <= r.rating" [class.fa-star-o]="star > r.rating"></i>
+          </ng-container>
+        </span>
+      </div>
+      <p>{{ r.comment }}</p>
+      <small>{{ r.createdAt | date:'medium' }}</small>
+    </div>
+  </div>
+
+  <ng-template #noReviews>
+    <p>No reviews yet. Be the first to review!</p>
+  </ng-template>
+
+  <hr />
+
+  <!-- Add Review Form -->
+  <div class="add-review">
+    <h4>Write a Review</h4>
+
+    <div class="rating-select">
+      <label *ngFor="let star of [1,2,3,4,5]" (mouseenter)="hoverRating=star" (mouseleave)="hoverRating=0">
+        <input type="radio" name="rating" [value]="star" [(ngModel)]="newReview.rating" />
+        <i class="fa" [class.fa-star]="star <= (hoverRating || newReview.rating)" [class.fa-star-o]="star > (hoverRating || newReview.rating)"></i>
+      </label>
+    </div>
+
+    <textarea [(ngModel)]="newReview.comment" placeholder="Write your review..." rows="3"></textarea>
+    <button (click)="submitReview()" class="btn btn-primary mt-2">Submit Review</button>
+  </div>
+</div>
